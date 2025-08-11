@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTROL DE ACCESO | </title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A0E23;
+            --primary: #1A1F4B;
+            --secondary: #3A4B8A;
+            --accent: #00E5FF;
+            --accent-dark: #008CBA;
+            --text-light: #F0F8FF;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(58, 75, 138, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 229, 255, 0.1) 0%, transparent 50%);
+        }
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .text-accent { color: var(--accent) !important; }
+        .bg-accent { background: var(--accent) !important; color: var(--primary-dark) !important; }
+        .navbar {
+            background: rgba(10, 14, 35, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        .navbar-brand {
+            font-size: 2rem;
+            color: var(--accent) !important;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,14,35,0.9) 0%, rgba(26,31,75,0.95) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1581092921461-39b2f2f8d6f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            opacity: 0.15; z-index: -1;
+        }
+        .hero-content { backdrop-filter: blur(2px); }
+        .slogan {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+        .btn-neon {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-neon:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+            transform: translateY(-3px);
+        }
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            border-radius: 2px;
+        }
+        .card-tech {
+            background: rgba(26, 31, 75, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            height: 100%;
+        }
+        .card-tech:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 229, 255, 0.1);
+            border-color: var(--accent);
+        }
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        .feature-box {
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(10, 14, 35, 0.7);
+            border: 1px solid rgba(58, 75, 138, 0.3);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .feature-box:hover {
+            background: rgba(26, 31, 75, 0.7);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.1);
+        }
+        .contact-form .form-control {
+            background: rgba(26, 31, 75, 0.7);
+            border: 1px solid rgba(58, 75, 138, 0.5);
+            color: var(--text-light);
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .contact-form .form-control:focus {
+            background: rgba(26, 31, 75, 0.9);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            color: var(--text-light);
+        }
+        .contact-form textarea.form-control { min-height: 150px; }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .grid-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(58, 75, 138, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(58, 75, 138, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        footer {
+            background: rgba(10, 14, 35, 0.95);
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            padding: 3rem 0;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+        /* Responsive tweaks */
+        @media (max-width: 991px) {
+            .hero-section { min-height: 70vh; }
+            .navbar-brand { font-size: 1.3rem; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="loader" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;background:#0A0E23;display:flex;align-items:center;justify-content:center;">
+  <div style="border:6px solid #00FFF0;border-top:6px solid #181c3a;border-radius:50%;width:60px;height:60px;animation:spin 1s linear infinite;"></div>
+</div>
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+<script>
+window.addEventListener('load', function() {
+  document.getElementById('loader').style.display = 'none';
+});
+</script>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand animate__animated animate__fadeInLeft" href="#">
+               </i>CONTROL DE ACCESO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto animate__animated animate__fadeInRight">
+    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+    <li class="nav-item"><a class="nav-link" href="#nosotros">Quiénes Somos</a></li>
+    <li class="nav-item"><a class="nav-link" href="#soluciones">Soluciones</a></li>
+    <li class="nav-item">
+      <li class="nav-item"><a class="nav-link" href="#cumplimiento">Cumplimiento</a></li>
+    <li class="nav-item">
+    </li>
+    <li class="nav-item"><a class="nav-link" href="#foda">Análisis FODA</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+    <li class="nav-item"><a class="nav-link" href="organigrama.html">Organigrama</a></li>
+    <li class="nav-item"><a class="nav-link" href="timeline.html">Linea del tiempo</a></li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="grid-bg"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content animate__animated animate__fadeInUp">
+                    <h1 class="display-3 fw-bold mb-4">Tu entrada <span class="text-accent">segura</span> comienza aquí.</h1>
+                    <p class="slogan mb-4 animate__animated animate__fadeIn"></p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contacto" class="btn btn-neon animate__animated animate__pulse animate__infinite animate__slower">
+                            <i class="fas fa-paper-plane me-2"></i>Contactar
+                        </a>
+                        <a href="#soluciones" class="btn btn-neon animate__animated animate__pulse animate__infinite animate__slower animate__delay-1s">
+                            <i class="fas fa-bullseye me-2"></i>Ver Soluciones
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block animate__animated animate__fadeInRight">
+                    <img src="innobyte.jpg" alt="Tecnología Militar" class="img-fluid rounded-4 floating" style="box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section id="nosotros" class="py-5 my-5">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title animate__animated animate__fadeInDown">Quiénes Somos</h2>
+                    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+                        Control de Acceso es una empresa especializada en el desarrollo de soluciones tecnológicas para el control de acceso vehicular. Nuestra aplicación móvil revoluciona la forma en que las organizaciones gestionan el acceso de vehículos mediante códigos QR únicos y seguros.<br>
+                        Combinamos tecnología móvil avanzada con interfaces intuitivas para crear una experiencia de usuario excepcional que simplifica la administración de accesos vehiculares.
+                    </p>
+                </div>
+            </div>
+       <div class="row g-4 mb-5">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp">
+            <h3 class="text-center mb-4"><i class="fas fa-microchip text-accent me-2"></i>Tecnología de Vanguardia</h3>
+            <p class="lead text-center mb-4">
+                Nuestra aplicación está desarrollada con las últimas tecnologías móviles, garantizando rendimiento, seguridad y facilidad de uso.
+            </p>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-mobile-alt fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Desarrollo Nativo</h5>
+                        <p>Aplicación optimizada para dispositivos móviles con rendimiento superior</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-database fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Base de Datos Segura</h5>
+                        <p>Almacenamiento en la nube con Supabase para máxima seguridad</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-user-check fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Interfaz Intuitiva</h5>
+                        <p>Diseño centrado en el usuario para facilitar la adopción</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 animate__animated animate__fadeInLeft">
+                    <div class="card-tech p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-crosshairs"></i></div>
+                        <h3>Misión</h3>
+                        <p>Desarrollar y proporcionar soluciones tecnológicas innovadoras para el control de acceso vehicular, simplificando procesos administrativos y mejorando la seguridad de nuestros clientes a través de aplicaciones móviles intuitivas y confiables.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 animate__animated animate__fadeInRight">
+                    <div class="card-tech p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Visión</h3>
+                        <p>Ser la empresa líder en México en soluciones de control de acceso vehicular mediante tecnología móvil, reconocida por la innovación, calidad y confiabilidad de nuestros productos, contribuyendo a la transformación digital del sector de seguridad y control de accesos.</p>
+                    </div>
+                </div>
+            </div>
+          <div class="row mt-5">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp animate__delay-1s">
+            <h3 class="text-center mb-4">Nuestros Valores</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-lightbulb text-accent me-2"></i>Innovación</h4>
+                        <p>Desarrollamos tecnología de vanguardia para simplificar el control de acceso.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-shield-alt text-accent me-2"></i>Confiabilidad</h4>
+                        <p>Sistemas robustos y seguros que garantizan el funcionamiento 24/7.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-bolt text-accent me-2"></i>Eficiencia</h4>
+                        <p>Optimizamos procesos para ahorrar tiempo y recursos a nuestros clientes.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-handshake text-accent me-2"></i>Compromiso</h4>
+                        <p>Dedicación total al éxito y satisfacción de nuestros usuarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Soluciones -->
+   <section id="soluciones" class="py-5 bg-dark">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title animate__animated animate__fadeInDown">Características de la Aplicación</h2>
+                <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+                    Nuestra aplicación móvil ofrece una solución completa para el control de acceso vehicular, combinando tecnología QR con una interfaz intuitiva y funciones administrativas avanzadas.
+                </p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-qrcode"></i></div>
+                    <h3>Generación de Códigos QR</h3>
+                    <ul class="mb-0">
+                        <li>Códigos únicos por vehículo</li>
+                        <li>Generación automática</li>
+                        <li>Formato PNG de alta calidad</li>
+                        <li>Fácil distribución por email</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Escaneo en Tiempo Real</h3>
+                    <ul class="mb-0">
+                        <li>Detección automática</li>
+                        <li>Procesamiento instantáneo</li>
+                        <li>Interfaz visual clara</li>
+                        <li>Historial de escaneos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-car"></i></div>
+                    <h3>Registro Completo de Vehículos</h3>
+                    <ul class="mb-0">
+                        <li>Nombre del propietario</li>
+                        <li>Tipo de vehículo (Auto/Moto)</li>
+                        <li>Número de placa</li>
+                        <li>Fecha de registro</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Control de Entradas y Salidas</h3>
+                    <ul class="mb-0">
+                        <li>Detección automática de entrada/salida</li>
+                        <li>Registro de fecha y hora</li>
+                        <li>Estado actual del vehículo</li>
+                        <li>Historial completo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-users-cog"></i></div>
+                    <h3>Panel de Administración</h3>
+                    <ul class="mb-0">
+                        <li>Lista de usuarios registrados</li>
+                        <li>Historial de accesos</li>
+                        <li>Eliminación de registros</li>
+                        <li>Reportes detallados</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Seguridad y Privacidad</h3>
+                    <ul class="mb-0">
+                        <li>Aviso de privacidad integrado</li>
+                        <li>Cifrado de datos</li>
+                        <li>Almacenamiento seguro</li>
+                        <li>Cumplimiento LFPDPPP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ <div class="row mt-5">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp animate__delay-1s">
+            <h3 class="text-center mb-4">Pantallas de la Aplicación</h3>
+            <div class="row g-4">
+              <div class="col-md-3">
+    <div class="feature-box h-100 text-center">
+        <img src="ControldeAcceso1.jpg" alt="Pantalla Principal" class="img-fluid mb-3 rounded-3 shadow" style="max-height:220px;">
+        <h4 class="mb-3"><i></i>Pantalla Principal</h4>
+        <p>Acceso rápido a todas las funciones: Registrar, Escanear y Administrar.</p>
+    </div>
+</div>
+                <div class="col-md-3">
+                                     <div class="feature-box h-100 text-center">
+        <img src="ControldeAcceso2.jpg" alt="Pantalla Principal" class="img-fluid mb-3 rounded-3 shadow" style="max-height:220px;">
+                        <h4 class="mb-3"><i></i>Registro de Vehículos</h4>
+                        <p>Formulario intuitivo para capturar datos del propietario y vehículo.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                   <div class="feature-box h-100 text-center">
+        <img src="ControldeAcceso4.jpg" alt="Pantalla Principal" class="img-fluid mb-3 rounded-3 shadow" style="max-height:220px;">
+                        <h4 class="mb-3"><i></i>Escaneo QR</h4>
+                        <p>Cámara en tiempo real con detección automática de códigos QR.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                         <div class="feature-box h-100 text-center">
+        <img src="ControldeAcceso3.1.jpg" alt="Pantalla Principal" class="img-fluid mb-3 rounded-3 shadow" style="max-height:220px;">
+                        <h4 class="mb-3"><i></i>Panel Admin</h4>
+                        <p>Vista completa de usuarios registrados y historial de accesos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Beneficios para tu Organización en recuadro aparte -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp">
+            <h4 class="text-center mb-4"><i class="fas fa-star text-accent me-2"></i>Beneficios para tu Organización</h4>
+            <p class="lead text-center mb-4">Implementa un sistema de control de acceso moderno, eficiente y seguro</p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-clock text-accent me-2"></i>Ahorro de Tiempo</h5>
+                        <p>Automatiza el proceso de registro y control de accesos vehiculares</p>
+                    </div>
+                    
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-shield-alt text-accent me-2"></i>Mayor Seguridad</h5>
+                        <p>Códigos QR únicos y registro detallado de todos los movimientos</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-tasks text-accent me-2"></i>Control Total</h5>
+                        <p>Reportes detallados y administración completa desde una sola app</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  <section id="cumplimiento" class="py-5 my-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="card-tech p-4 animate__animated animate__fadeInUp">
+                    <h2 class="section-title text-center mb-4">
+                        <i class="fas fa-balance-scale text-accent me-2"></i>Cumplimiento Normativo
+                    </h2>
+                    <p class="lead text-center mb-4">
+                        Nuestra aplicación de control de acceso cumple estrictamente con todas las normativas mexicanas de protección de datos personales y seguridad informática, garantizando la privacidad y seguridad de la información de nuestros usuarios.
+                    </p>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-user-shield me-2"></i>Protección de Datos Personales</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Cumplimiento integral con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</li>
+                                    <li>Aviso de privacidad integrado en la aplicación</li>
+                                    <li>Consentimiento explícito del usuario antes del registro</li>
+                                    <li>Medidas de seguridad técnica y administrativa implementadas</li>
+                                    <li>Procedimientos claros para el ejercicio de derechos ARCO</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-cogs me-2"></i>Normativas Internas de la App</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Código de conducta para el manejo de datos</li>
+                                    <li>Políticas de desarrollo seguro de software</li>
+                                    <li>Protocolos de respaldo y recuperación de datos</li>
+                                    <li>Procedimientos de actualización y mantenimiento</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-gavel me-2"></i>Normativas Legales Aplicables</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Ley Federal de Protección de Datos Personales (LFPDPPP)</li>
+                                    <li>Ley Federal de Protección al Consumidor</li>
+                                    <li>Código de Comercio (comercio electrónico)</li>
+                                    <li>Normativas de telecomunicaciones aplicables</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-university me-2"></i>Normativas Administrativas</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Lineamientos del INAI para protección de datos</li>
+                                    <li>Disposiciones de la PROFECO para apps móviles</li>
+                                    <li>Normativas del IFT para servicios digitales</li>
+                                    <li>Estándares de seguridad informática gubernamentales</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-file-contract me-2"></i>Aviso de Privacidad Integrado</h5>
+                                <p class="mb-2">Nuestra aplicación incluye un aviso de privacidad completo que se presenta al usuario antes del primer uso, garantizando transparencia total en el manejo de datos.</p>
+                                <strong>Información incluida en nuestro Aviso de Privacidad:</strong>
+                                <ul class="mb-0 text-start">
+                                    <li>Responsable del tratamiento de datos</li>
+                                    <li>Finalidades específicas del tratamiento</li>
+                                    <li>Datos personales que se recaban</li>
+                                    <li>Derechos ARCO del titular</li>
+                                    <li>Medidas de seguridad implementadas</li>
+                                    <li>Procedimientos para ejercer derechos</li>
+                                    <li>Transferencias de datos (si aplica)</li>
+                                    <li>Cambios al aviso de privacidad</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-shield-alt me-2"></i>Medidas de Seguridad Implementadas</h5>
+                                <ul class="mb-0 text-start">
+                                    <li><strong>Cifrado de Datos:</strong> Toda la información se transmite y almacena de forma cifrada</li>
+                                    <li><strong>Acceso Controlado:</strong> Solo usuarios autorizados pueden acceder a la información</li>
+                                    <li><strong>Respaldos Seguros:</strong> Copias de seguridad automáticas en servidores protegidos</li>
+                                    <li><strong>Auditoría Completa:</strong> Registro detallado de todas las operaciones realizadas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- FODA -->
+<section id="foda" class="py-5 my-5">
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-tech p-4 animate__animated animate__fadeInUp">
+                <h2 class="section-title animate__animated animate__fadeInDown text-center mb-4">Análisis FODA</h2>
+                <p class="lead animate__animated animate__fadeInUp animate__delay-1s text-center mb-4">
+                    Evaluación estratégica de nuestra aplicación de control de acceso vehicular mediante códigos QR en el mercado de soluciones tecnológicas de seguridad.
+                </p>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 text-center mt-4">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Fortalezas</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Aplicación móvil nativa optimizada para rendimiento</li>
+                                    <li>Tecnología QR probada y confiable</li>
+                                    <li>Interfaz intuitiva y fácil de usar</li>
+                                    <li>Base de datos segura en la nube (Supabase)</li>
+                                    <li>Cumplimiento total con normativas de privacidad</li>
+                                    <li>Funcionalidades completas de administración</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Oportunidades</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Creciente demanda de soluciones de control de acceso</li>
+                                    <li>Digitalización acelerada post-pandemia</li>
+                                    <li>Mercado empresarial en expansión</li>
+                                    <li>Integración con sistemas de seguridad existentes</li>
+                                    <li>Expansión a otros tipos de control de acceso</li>
+                                    <li>Desarrollo de funciones adicionales (reportes, analytics)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Debilidades</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Dependencia de conectividad a internet</li>
+                                    <li>Necesidad de dispositivos móviles compatibles</li>
+                                    <li>Curva de aprendizaje para usuarios no técnicos</li>
+                                    <li>Competencia con soluciones tradicionales</li>
+                                    <li>Recursos limitados para marketing masivo</li>
+                                    <li>Dependencia de servicios de terceros (Supabase)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Amenazas</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Competencia de grandes empresas tecnológicas</li>
+                                    <li>Cambios en regulaciones de protección de datos</li>
+                                    <li>Evolución rápida de tecnologías alternativas</li>
+                                    <li>Ciberamenazas y riesgos de seguridad</li>
+                                    <li>Resistencia al cambio en organizaciones tradicionales</li>
+                                    <li>Fluctuaciones en costos de servicios en la nube</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Contacto -->
+    <section id="contacto" class="py-5 my-5">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title animate__animated animate__fadeInDown">Contacto</h2>
+                    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">Contáctenos para más información sobre nuestras soluciones</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <div class="card-tech p-4 h-100">
+                        <h3 class="mb-4">Información de Contacto</h3>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-map-marker-alt fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Ubicación</h5>
+                                <p>Av. del Rosal 89, Tepeaca, Álvaro Obregón, 01550 Ciudad de México, CDMX</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-phone-alt fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Teléfono</h5>
+                                <p>7123421355</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-envelope fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>controldeaccesoas@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fab fa-instagram fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Instagram</h5>
+                                <p>
+                                    <a href="https://instagram.com/control_de_acceso" target="_blank" class="text-accent" style="text-decoration:none;">
+                                        @control_de_acceso
+                                    </a>
+                                </p>
+                                 </div>
+                        </div>
+                            </div>
+                        </div>
+                
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <div class="card-tech p-4 h-100">
+                        <h3 class="mb-4">Formulario de Contacto</h3>
+                        <form class="contact-form">
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Ingrese su nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="email" placeholder="Ingrese su email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" id="telefono" placeholder="Ingrese su teléfono">
+                            </div>
+                            <div class="mb-3">
+                                <label for="empresa" class="form-label">Empresa/Institución</label>
+                                <input type="text" class="form-control" id="empresa" placeholder="Nombre de su organización">
+                            </div>
+                            <div class="mb-3">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" rows="5" placeholder="Describa su consulta" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-neon">
+                                    <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container my-5">
+    <div class="card-tech p-4 text-center">
+        <h3 class="mb-3 text-accent"><i class="fas fa-map-marker-alt me-2"></i>Visítanos</h3>
+        <p class="lead mb-4">Nuestras lugar de trabajo está ubicada en el corazón de la Ciudad de México</p>
+        <a href="https://www.google.com/maps/place/Av.+del+Rosal+89,+Tepeaca,+Álvaro+Obregón,+01550+Ciudad+de+México,+CDMX" target="_blank" class="btn btn-neon">
+            <i class="fas fa-map-pin me-2"></i>Ver en Google Maps
+        </a>
+    </div>
+</div>
+<section id="faq" class="py-5 my-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4" style="color:#00FFF0;">Preguntas Frecuentes</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item" style="background:#181c3a; color:#fff; border:1.5px solid #00FFF0; border-radius:10px; margin-bottom:12px;">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" style="background:#181c3a; color:#00FFF0;" data-bs-toggle="collapse" data-bs-target="#faq1">
+            ¿Qué dispositivos son compatibles?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Nuestra solución funciona en PC y dispositivos Android con cámara, proximamente para dispositivos iOS.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item" style="background:#181c3a; color:#fff; border:1.5px solid #00FFF0; border-radius:10px; margin-bottom:12px;">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" style="background:#181c3a; color:#00FFF0;" data-bs-toggle="collapse" data-bs-target="#faq2">
+            ¿Cómo se protege mi información?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Utilizamos cifrado y bases de datos seguras en la nube para proteger tus datos.
+          </div>
+        </div>
+      <div class="accordion-item" style="background:#181c3a; color:#fff; border:1.5px solid #00FFF0; border-radius:10px; margin-bottom:12px;">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" type="button" style="background:#181c3a; color:#00FFF0;" data-bs-toggle="collapse" data-bs-target="#faq3">
+      ¿Puedo administrar varios accesos o entradas?
+    </button>
+  </h2>
+  <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+    <div class="accordion-body">
+      Sí, la aplicación permite gestionar múltiples puntos de acceso y diferentes tipos de usuarios.
+    </div>
+  </div>
+</div>
+<div class="accordion-item" style="background:#181c3a; color:#fff; border:1.5px solid #00FFF0; border-radius:10px; margin-bottom:12px;">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" type="button" style="background:#181c3a; color:#00FFF0;" data-bs-toggle="collapse" data-bs-target="#faq4">
+      ¿Qué pasa si pierdo mi dispositivo?
+    </button>
+  </h2>
+  <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+    <div class="accordion-body">
+      Puedes solicitar el bloqueo de tu cuenta y la creación de tu nuevo código QR para tu nuevo dispositivo contactando a soporte.
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+    <!-- Footer -->
+   <footer class="py-5" style="background: #181c3a; color: #00FFF0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-accent mb-4">Control de Acceso</h3>
+                <p>Tecnología inteligente para el control de accesos. Soluciones seguras, eficientes y adaptables con los más altos estándares de innovación y confiabilidad.</p>
+            </div>
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5 class="mb-4">Enlaces</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#inicio" class="text-light">Inicio</a></li>
+                    <li class="mb-2"><a href="#nosotros" class="text-light">Quiénes Somos</a></li>
+                    <li class="mb-2"><a href="#soluciones" class="text-light">Soluciones</a></li>
+                    <li class="mb-2"><a href="#cumplimiento" class="text-light">Cumplimiento</a></li>
+                    <li class="mb-2"><a href="#contacto" class="text-light">Contacto</a></li>
+                    <li class="mb-2"><a href="organigrama.html" class="text-light">Organigrama</a></li>
+                    <li class="mb-2"><a href="timeline.html" class="text-light">Linea del tiempo</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4"></div>
+            <div class="col-lg-3 mb-4">
+                <h5 class="mb-4">Suscríbete</h5>
+                <p>Recibe las últimas actualizaciones sobre nuestras soluciones.</p>
+                <div class="input-group mb-3">
+                    <input type="email" class="form-control" placeholder="Tu email" aria-label="Tu email">
+                    <button class="btn btn-accent text-white" type="button">Enviar</button>
+                </div>
+                <!-- Redes sociales e íconos de contacto -->
+                <div class="mt-3">
+                    <a href="mailto:controldeaccesoas@gmail.com" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/7123421355" target="_blank" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://instagram.com/control_de_acceso" target="_blank" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4 bg-secondary">
+        <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="small mb-0">&copy; 2025 Control de Acceso.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="small mb-0">Desarrollado con <i class="fas fa-heart text-danger"></i> para México</p>
+            </div>
+        </div>
+    </div>
+</footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Scripts personalizados -->
+    <script>
+        // Animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activar animaciones cuando los elementos son visibles
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.animate__animated');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementPosition < windowHeight - 100) {
+                        const animationClass = element.classList[1];
+                        element.classList.add(animationClass);
+                    }
+                });
+            };
+            animateOnScroll();
+            window.addEventListener('scroll', animateOnScroll);
+
+            // Cambiar clase activa en navbar
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', function() {
+                let fromTop = window.scrollY + 100;
+                navLinks.forEach(link => {
+                    let section = document.querySelector(link.hash);
+                    if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Validación del formulario
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const requiredFields = contactForm.querySelectorAll('[required]');
+                    let isValid = true;
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            field.classList.add('is-invalid');
+                            isValid = false;
+                        } else {
+                            field.classList.remove('is-invalid');
+                        }
+                    });
+                    if (isValid) {
+                        alert('Mensaje enviado con éxito. Nos pondremos en contacto pronto.');
+                        contactForm.reset();
+                    } else {
+                        alert('Por favor complete todos los campos requeridos.');
+                    }
+                });
+            }
+
+            // Crear partículas flotantes
+            function createParticles() {
+                const container = document.querySelector('body');
+                const particleCount = 30;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const size = Math.random() * 5 + 2;
+                    const opacity = Math.random() * 0.5 + 0.1;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.opacity = opacity;
+                    particle.style.animation = `floating ${Math.random() * 10 + 5}s ease-in-out infinite alternate`;
+                    particle.style.animationDelay = `${Math.random() * 5}s`;
+                    container.appendChild(particle);
+                }
+            }
+            createParticles();
+        });
+    </script>
+</body>
+</html>
